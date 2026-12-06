@@ -179,3 +179,58 @@ button:disabled {
 #restartButton[hidden] {
     display: none;
 }
+/* Difficulty Selector */
+select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: #17152e;
+    color: white;
+    border: 1px solid #51417e;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Leaderboard */
+.leaderboard {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(23, 21, 46, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    text-align: left;
+}
+
+.leaderboard h2 {
+    text-align: center;
+    color: #ffd700;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.leaderboard ol {
+    padding-left: 25px;
+}
+
+.leaderboard li {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #26345f;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard li:first-child {
+    color: #ffd700;
+}
+
+.leaderboard li:nth-child(2) {
+    color: #c0c0c0;
+}
+
+.leaderboard li:nth-child(3) {
+    color: #cd7f32;
+}
