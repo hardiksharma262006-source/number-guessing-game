@@ -24,9 +24,35 @@ const progressBar = document.getElementById("progress-bar");
 const difficultySelect = document.getElementById("difficultySelect");
 const leaderboard = document.getElementById("leaderboard");
 const guessLabel = document.getElementById("guessLabel");
+// Statistics HTML elements
+const totalGamesDisplay = document.getElementById("totalGames");
+const totalWinsDisplay = document.getElementById("totalWins");
+const totalLossesDisplay = document.getElementById("totalLosses");
+const winRateDisplay = document.getElementById("winRate");
+const bestScoreDisplay = document.getElementById("bestScore");
 
 // Leaderboard storage
 const STORAGE_KEY = "numberGameLeaderboard";
+// Statistics storage
+const STATS_KEY = "numberGameStats";
+
+let stats = {
+    totalGames: 0,
+    totalWins: 0,
+    totalLosses: 0,
+    bestScore: 0
+};
+
+// Load saved statistics
+try {
+    const savedStats = JSON.parse(localStorage.getItem(STATS_KEY));
+
+    if (savedStats && typeof savedStats === "object") {
+        stats = { ...stats, ...savedStats };
+    }
+} catch (error) {
+    console.log("Could not load statistics:", error);
+}
 
 let scores = [];
 
@@ -58,6 +84,40 @@ function displayLeaderboard() {
         leaderboard.appendChild(li);
 
     });
+}
+// Display player statistics
+function displayStats() {
+
+    totalGamesDisplay.textContent = stats.totalGames;
+    totalWinsDisplay.textContent = stats.totalWins;
+    totalLossesDisplay.textContent = stats.totalLosses;
+
+    // Calculate win percentage
+    let winPercentage = 0;
+
+    if (stats.totalGames > 0) {
+        winPercentage = Math.round(
+            (stats.totalWins / stats.totalGames) * 100
+        );
+    }
+
+    winRateDisplay.textContent = winPercentage + "%";
+
+    bestScoreDisplay.textContent = stats.bestScore;
+}
+// Save statistics
+function saveStats() {
+
+    try {
+        localStorage.setItem(
+            STATS_KEY,
+            JSON.stringify(stats)
+        );
+    } catch (error) {
+        console.log("Could not save statistics:", error);
+    }
+
+    displayStats();
 }
 
 // Save player score
@@ -164,6 +224,15 @@ guessButton.addEventListener("click", function () {
     if (guess === secretNumber) {
 
         const finalScore = saveScore(playerName);
+        // Update winning statistics
+    stats.totalGames++;
+    stats.totalWins++;
+
+    if (finalScore > stats.bestScore) {
+        stats.bestScore = finalScore;
+    }
+
+    saveStats();
 
         message.textContent =
             "🎉 Congratulations " + playerName +
@@ -175,6 +244,11 @@ guessButton.addEventListener("click", function () {
         restartButton.hidden = false;
 
     } else if (attemptsLeft === 0) {
+        // Update losing statistics
+    stats.totalGames++;
+    stats.totalLosses++;
+
+    saveStats();
 
         message.textContent =
             "💀 Game Over! The number was " + secretNumber;
@@ -226,4 +300,5 @@ guessInput.addEventListener("keydown", function (event) {
 
 // Initialize game
 displayLeaderboard();
+displayStats();
 startNewGame();

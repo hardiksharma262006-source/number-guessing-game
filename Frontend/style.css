@@ -234,3 +234,93 @@ select {
 .leaderboard li:nth-child(3) {
     color: #cd7f32;
 }
+/* Top 3 Leaderboard Highlights */
+
+/* First Position - Gold */
+.leaderboard li:nth-child(1) {
+    background: linear-gradient(90deg, #b8860b, #ffd700);
+    color: #202020;
+    border: 1px solid #ffe680;
+}
+
+/* Second Position - Silver */
+.leaderboard li:nth-child(2) {
+    background: linear-gradient(90deg, #808080, #d3d3d3);
+    color: #202020;
+    border: 1px solid #eeeeee;
+}
+
+/* Third Position - Bronze */
+.leaderboard li:nth-child(3) {
+    background: linear-gradient(90deg, #8c4a16, #cd7f32);
+    color: white;
+    border: 1px solid #e6a15c;
+}
+
+/* Smooth hover effect */
+.leaderboard li {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.leaderboard li:hover {
+    transform: translateX(5px);
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+}
+/* Player Statistics Dashboard */
+
+.stats-container {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(100, 100, 255, 0.15);
+}
+
+.stats-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat-box {
+    padding: 18px 10px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-box h3 {
+    font-size: 28px;
+    color: #00ffcc;
+    margin-bottom: 8px;
+}
+
+.stat-box p {
+    color: #ffffff;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Best score box */
+.stat-box:last-child {
+    grid-column: span 2;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 400px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-box:last-child {
+        grid-column: span 1;
+    }
+}
