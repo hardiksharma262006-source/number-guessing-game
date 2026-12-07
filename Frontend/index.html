@@ -112,7 +112,7 @@
 
                 <div class="stats-container">
 
-                    <h2>📊 PLAYER STATISTICS</h2>
+                    <h2>📊 GAME STATISTICS</h2>
 
                     <div class="stats-grid">
 
@@ -148,18 +148,59 @@
             </section>
 
 
-            <!-- PLAYER PROFILE PAGE -->
-            <section id="profile-page" class="page-section">
+          <!-- PLAYER PROFILE PAGE -->
+<section id="profile-page" class="page-section">
 
-                <div class="profile-container">
+    <div class="profile-container">
 
-                    <h2>👤 PLAYER PROFILE</h2>
+        <h2>👤 PLAYER PROFILE</h2>
+        <div class="profile-search">
+    <input
+        type="text"
+        id="profileSearchInput"
+        placeholder="Enter player name"
+    >
+    <button id="searchProfileButton">Search Profile</button>
+    <p id="profileSearchMessage"></p>
+</div>
 
-                    <p>Player profiles are coming soon!</p>
+        <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <h3 id="profileName">No Player Selected</h3>
+        </div>
 
-                </div>
+        <div class="profile-stats">
 
-            </section>
+            <div class="stat-box">
+                <h3 id="profileGames">0</h3>
+                <p>Total Games</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="profileWins">0</h3>
+                <p>Total Wins</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="profileLosses">0</h3>
+                <p>Total Losses</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="profileWinRate">0%</h3>
+                <p>Win Rate</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="profileBestScore">0</h3>
+                <p>🏆 Personal Best</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
         </main>
 

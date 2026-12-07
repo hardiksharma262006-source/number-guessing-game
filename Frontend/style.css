@@ -482,3 +482,121 @@ select {
         padding: 20px 12px;
     }
 }
+/* ============================= */
+/* PLAYER PROFILE DESIGN */
+/* ============================= */
+
+.profile-container {
+    padding: 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(100, 100, 255, 0.15);
+}
+
+.profile-container h2 {
+    color: white;
+    margin-bottom: 25px;
+}
+
+/* Profile Header */
+
+.profile-header {
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    background: #29234c;
+    border: 2px solid #a78bfa;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.4);
+}
+
+.profile-header h3 {
+    color: #a78bfa;
+    font-size: 22px;
+}
+
+/* Profile Statistics */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.profile-stats .stat-box {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-stats .stat-box h3 {
+    color: #00ffcc;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.profile-stats .stat-box p {
+    color: white;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Personal Best */
+
+.profile-stats .stat-box:last-child {
+    grid-column: span 2;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 400px) {
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-stats .stat-box:last-child {
+        grid-column: span 1;
+    }
+}
+.profile-search {
+    margin: 20px 0 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.profile-search input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #a78bfa;
+    background: #202747;
+    color: white;
+    outline: none;
+}
+
+.profile-search button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #6366f1;
+    color: white;
+    cursor: pointer;
+}
+
+#profileSearchMessage {
+    width: 100%;
+    color: #ff7777;
+}

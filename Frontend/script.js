@@ -24,6 +24,16 @@ const progressBar = document.getElementById("progress-bar");
 const difficultySelect = document.getElementById("difficultySelect");
 const leaderboard = document.getElementById("leaderboard");
 const guessLabel = document.getElementById("guessLabel");
+// Player Profile HTML elements
+const profileNameDisplay = document.getElementById("profileName");
+const profileSearchInput = document.getElementById("profileSearchInput");
+const searchProfileButton = document.getElementById("searchProfileButton");
+const profileSearchMessage = document.getElementById("profileSearchMessage");
+const profileGamesDisplay = document.getElementById("profileGames");
+const profileWinsDisplay = document.getElementById("profileWins");
+const profileLossesDisplay = document.getElementById("profileLosses");
+const profileWinRateDisplay = document.getElementById("profileWinRate");
+const profileBestScoreDisplay = document.getElementById("profileBestScore");
 // Sidebar navigation
 const navButtons = document.querySelectorAll(".nav-button");
 
@@ -64,6 +74,29 @@ const bestScoreDisplay = document.getElementById("bestScore");
 const STORAGE_KEY = "numberGameLeaderboard";
 // Statistics storage
 const STATS_KEY = "numberGameStats";
+// Player profiles storage
+const PROFILES_KEY = "numberGameProfiles";
+
+let profiles = {};
+
+// Load saved player profiles
+try {
+    const savedProfiles = JSON.parse(
+        localStorage.getItem(PROFILES_KEY)
+    );
+
+    if (
+        savedProfiles &&
+        typeof savedProfiles === "object" &&
+        !Array.isArray(savedProfiles)
+    ) {
+        profiles = savedProfiles;
+    }
+
+} catch (error) {
+    profiles = {};
+    console.log("Could not load player profiles:", error);
+}
 
 let stats = {
     totalGames: 0,
@@ -147,6 +180,116 @@ function saveStats() {
     }
 
     displayStats();
+}
+// Get or create a player's profile
+function getPlayerProfile(playerName) {
+
+    const profileKey = playerName.trim().toLowerCase();
+
+    if (!profiles[profileKey]) {
+
+        profiles[profileKey] = {
+            name: playerName.trim(),
+            totalGames: 0,
+            totalWins: 0,
+            totalLosses: 0,
+            bestScore: 0
+        };
+
+    }
+
+    return profiles[profileKey];
+}
+
+
+// Display player profile
+function displayPlayerProfile(playerName) {
+
+    if (!playerName || playerName.trim() === "") {
+
+        profileNameDisplay.textContent = "No Player Selected";
+        profileGamesDisplay.textContent = 0;
+        profileWinsDisplay.textContent = 0;
+        profileLossesDisplay.textContent = 0;
+        profileWinRateDisplay.textContent = "0%";
+        profileBestScoreDisplay.textContent = 0;
+
+        return;
+    }
+
+    const player = getPlayerProfile(playerName);
+
+    profileNameDisplay.textContent = player.name;
+    profileGamesDisplay.textContent = player.totalGames;
+    profileWinsDisplay.textContent = player.totalWins;
+    profileLossesDisplay.textContent = player.totalLosses;
+
+    let winRate = 0;
+
+    if (player.totalGames > 0) {
+        winRate = Math.round(
+            (player.totalWins / player.totalGames) * 100
+        );
+    }
+
+    profileWinRateDisplay.textContent = winRate + "%";
+    profileBestScoreDisplay.textContent = player.bestScore;
+}
+searchProfileButton.addEventListener("click", function() {
+    const searchedName = profileSearchInput.value.trim();
+
+    if (searchedName === "") {
+        profileSearchMessage.textContent = "Please enter a player name!";
+        return;
+    }
+
+    const profileKey = searchedName.toLowerCase();
+
+    if (!profiles[profileKey]) {
+        profileSearchMessage.textContent = "Player profile not found!";
+        return;
+    }
+
+    profileSearchMessage.textContent = "";
+    displayPlayerProfile(searchedName);
+});
+
+
+// Update player profile after a completed game
+function updatePlayerProfile(playerName, won, score = 0) {
+
+    const player = getPlayerProfile(playerName);
+
+    player.totalGames++;
+
+    if (won) {
+
+        player.totalWins++;
+
+        if (score > player.bestScore) {
+            player.bestScore = score;
+        }
+
+    } else {
+
+        player.totalLosses++;
+
+    }
+
+    try {
+
+        localStorage.setItem(
+            PROFILES_KEY,
+            JSON.stringify(profiles)
+        );
+
+    } catch (error) {
+
+        console.log("Could not save player profiles:", error);
+
+    }
+
+    displayPlayerProfile(playerName);
 }
 
 // Save player score
@@ -253,6 +396,8 @@ guessButton.addEventListener("click", function () {
     if (guess === secretNumber) {
 
         const finalScore = saveScore(playerName);
+        // Update individual player profile
+updatePlayerProfile(playerName, true, finalScore);
         // Update winning statistics
     stats.totalGames++;
     stats.totalWins++;
@@ -273,6 +418,8 @@ guessButton.addEventListener("click", function () {
         restartButton.hidden = false;
 
     } else if (attemptsLeft === 0) {
+        // Update individual player profile
+updatePlayerProfile(playerName, false);
         // Update losing statistics
     stats.totalGames++;
     stats.totalLosses++;
