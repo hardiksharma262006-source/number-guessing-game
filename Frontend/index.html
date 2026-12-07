@@ -5,82 +5,167 @@
     <meta charset="UTF-8">
     <meta name="viewport"
     content="width=device-width,initial-scale=1.0">
-    <title><Number Guessing Game</title>
+    <title>Number Guessing Game</title>
         <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="game-container"> 
-        
-    <h1>NUMBER GUESSING GAME </h1>
+    <div class="app-layout">
 
-    <P>Can you guess the secret number?</P>
-        <label>Enter Your Name:</label>
-        <input type="text" id="playerName" placeholder="Your name">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <label for="difficultySelect">Choose Difficulty:</label>
+            <h2 class="sidebar-logo">🎮 ARCADE HUB</h2>
 
-<select id="difficultySelect">
-    <option value="easy">Easy</option>
-    <option value="medium" selected>Medium</option>
-    <option value="hard">Hard</option>
-</select>
+            <p class="sidebar-heading">MENU</p>
 
-        <br><br>
+            <button class="nav-button active" data-page="game-page">
+                🎮 Game
+            </button>
 
-        <label id="guessLabel">
-            Enter Your Guess(1- 100):
-        </label>
-        <input type="number" id="guessInput" placeholder="Your Guess">
-        <br><br>
+            <button class="nav-button" data-page="leaderboard-page">
+                🏆 Leaderboard
+            </button>
 
-        <button id="guessButton">Submit Guess</button>
-        <button id="restartButton" hidden>🔁 Play Again</button>
-        <p id="message">Good luck!</p>
-        <P>Attempts remaining :<span id="attempts">7</span></P>
-        <div class="progress-container">
-            <div id="progress-bar"></div>
-             </div>
-             <!-- Player Statistics -->
-<div class="stats-container">
+            <button class="nav-button" data-page="stats-page">
+                📊 Statistics
+            </button>
 
-    <h2>📊 PLAYER STATISTICS</h2>
+            <button class="nav-button" data-page="profile-page">
+                👤 Player Profile
+            </button>
 
-    <div class="stats-grid">
+        </aside>
 
-        <div class="stat-box">
-            <h3 id="totalGames">0</h3>
-            <p>Total Games</p>
-        </div>
 
-        <div class="stat-box">
-            <h3 id="totalWins">0</h3>
-            <p>Total Wins</p>
-        </div>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
 
-        <div class="stat-box">
-            <h3 id="totalLosses">0</h3>
-            <p>Total Losses</p>
-        </div>
+            <!-- GAME PAGE -->
+            <section id="game-page" class="page-section active">
 
-        <div class="stat-box">
-            <h3 id="winRate">0%</h3>
-            <p>Win Rate</p>
-        </div>
+                <div class="game-container">
 
-        <div class="stat-box">
-            <h3 id="bestScore">0</h3>
-            <p>🏆 Best Score</p>
-        </div>
+                    <h1>NUMBER GUESSING GAME</h1>
+
+                    <p>Can you guess the secret number?</p>
+
+                    <label>Enter Your Name:</label>
+                    <input type="text" id="playerName" placeholder="Your name">
+
+                    <label for="difficultySelect">Choose Difficulty:</label>
+
+                    <select id="difficultySelect">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+
+                    <br><br>
+
+                    <label id="guessLabel">
+                        Enter Your Guess (1-100):
+                    </label>
+
+                    <input type="number" id="guessInput" placeholder="Your Guess">
+
+                    <br><br>
+
+                    <button id="guessButton">Submit Guess</button>
+
+                    <button id="restartButton" hidden>
+                        🔁 Play Again
+                    </button>
+
+                    <p id="message">Good luck!</p>
+
+                    <p>
+                        Attempts remaining:
+                        <span id="attempts">7</span>
+                    </p>
+
+                    <div class="progress-container">
+                        <div id="progress-bar"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEADERBOARD PAGE -->
+            <section id="leaderboard-page" class="page-section">
+
+                <div class="leaderboard">
+
+                    <h2>🏆 TOP 5 PLAYERS</h2>
+
+                    <ol id="leaderboard"></ol>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS PAGE -->
+            <section id="stats-page" class="page-section">
+
+                <div class="stats-container">
+
+                    <h2>📊 PLAYER STATISTICS</h2>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-box">
+                            <h3 id="totalGames">0</h3>
+                            <p>Total Games</p>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3 id="totalWins">0</h3>
+                            <p>Total Wins</p>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3 id="totalLosses">0</h3>
+                            <p>Total Losses</p>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3 id="winRate">0%</h3>
+                            <p>Win Rate</p>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3 id="bestScore">0</h3>
+                            <p>🏆 Best Score</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLAYER PROFILE PAGE -->
+            <section id="profile-page" class="page-section">
+
+                <div class="profile-container">
+
+                    <h2>👤 PLAYER PROFILE</h2>
+
+                    <p>Player profiles are coming soon!</p>
+
+                </div>
+
+            </section>
+
+        </main>
 
     </div>
 
-</div>
-            <div class="leaderboard">
-    <h2>🏆 TOP 5 PLAYERS</h2>
-    <ol id="leaderboard"></ol>
-</div>
-    </div>
     <script src="script.js"></script>
-    </body>
+
+</body>
     </html>

@@ -324,3 +324,161 @@ select {
         grid-column: span 1;
     }
 }
+/* ============================= */
+/* ARCADE DASHBOARD LAYOUT */
+/* ============================= */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    gap: 0;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: #11152d;
+    padding: 25px 15px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-logo {
+    color: #a78bfa;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.sidebar-heading {
+    color: #888eaf;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-left: 12px;
+}
+
+/* NAVIGATION BUTTONS */
+
+.nav-button {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: #c5c9df;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: rgba(167, 139, 250, 0.15);
+    color: white;
+}
+
+.nav-button.active {
+    background: #7656df;
+    color: white;
+    box-shadow: 0 0 12px rgba(118, 86, 223, 0.4);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* PAGE VISIBILITY */
+
+.page-section {
+    display: none;
+    width: 100%;
+    max-width: 750px;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* GAME CONTAINER */
+
+.game-container {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+/* LEADERBOARD AND STATISTICS */
+
+.leaderboard,
+.stats-container,
+.profile-container {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+/* PROFILE PLACEHOLDER */
+
+.profile-container {
+    padding: 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    color: white;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: auto;
+        min-width: 0;
+        padding: 15px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-logo {
+        margin-bottom: 10px;
+    }
+
+    .sidebar-heading {
+        display: none;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-button {
+        width: auto;
+        flex: 1 1 130px;
+        text-align: center;
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 20px 12px;
+    }
+}

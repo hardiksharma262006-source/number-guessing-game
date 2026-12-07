@@ -24,6 +24,35 @@ const progressBar = document.getElementById("progress-bar");
 const difficultySelect = document.getElementById("difficultySelect");
 const leaderboard = document.getElementById("leaderboard");
 const guessLabel = document.getElementById("guessLabel");
+// Sidebar navigation
+const navButtons = document.querySelectorAll(".nav-button");
+
+navButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        // Get the selected page ID
+        const targetPage = this.dataset.page;
+
+        // Hide all pages
+        document.querySelectorAll(".page-section").forEach(function(page) {
+            page.classList.remove("active");
+        });
+
+        // Show selected page
+        document.getElementById(targetPage).classList.add("active");
+
+        // Remove active style from all buttons
+        navButtons.forEach(function(navButton) {
+            navButton.classList.remove("active");
+        });
+
+        // Highlight clicked button
+        this.classList.add("active");
+
+    });
+
+});
 // Statistics HTML elements
 const totalGamesDisplay = document.getElementById("totalGames");
 const totalWinsDisplay = document.getElementById("totalWins");
