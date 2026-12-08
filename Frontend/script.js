@@ -14,6 +14,7 @@ let attemptsLeft;
 
 // HTML elements
 const nameInput = document.getElementById("playerName");
+
 const guessInput = document.getElementById("guessInput");
 const guessButton = document.getElementById("guessButton");
 const restartButton = document.getElementById("restartButton");
@@ -28,6 +29,20 @@ const guessLabel = document.getElementById("guessLabel");
 const profileNameDisplay = document.getElementById("profileName");
 const profileSearchInput = document.getElementById("profileSearchInput");
 const searchProfileButton = document.getElementById("searchProfileButton");
+// Press Enter to finish entering player name
+nameInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        nameInput.blur();
+    }
+});
+
+// Press Enter to search player profile
+profileSearchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchProfileButton.click();
+        profileSearchInput.blur();
+    }
+});
 const profileSearchMessage = document.getElementById("profileSearchMessage");
 const profileGamesDisplay = document.getElementById("profileGames");
 const profileWinsDisplay = document.getElementById("profileWins");
@@ -326,7 +341,37 @@ function saveScore(playerName) {
 
     return finalScore;
 }
+// Create winning confetti
+function launchConfetti() {
+    const container = document.getElementById("confetti-container");
 
+    const colors = [
+        "#ff4757",
+        "#ffa502",
+        "#2ed573",
+        "#1e90ff",
+        "#a78bfa",
+        "#ff6bcb"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+        const piece = document.createElement("div");
+
+        piece.classList.add("confetti");
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDelay = Math.random() * 1.5 + "s";
+
+        container.appendChild(piece);
+
+        setTimeout(function() {
+            piece.remove();
+        }, 5000);
+    }
+}
 // Start or reset game
 function startNewGame(clearName = false) {
 
@@ -394,6 +439,7 @@ guessButton.addEventListener("click", function () {
         (attemptsLeft / MAX_ATTEMPTS * 100) + "%";
 
     if (guess === secretNumber) {
+        launchConfetti();
 
         const finalScore = saveScore(playerName);
         // Update individual player profile
@@ -418,6 +464,15 @@ updatePlayerProfile(playerName, true, finalScore);
         restartButton.hidden = false;
 
     } else if (attemptsLeft === 0) {
+        // Trigger losing animation
+const gameContainer = document.querySelector(".game-container");
+
+gameContainer.classList.remove("game-over-animation");
+
+// Restart animation
+void gameContainer.offsetWidth;
+
+gameContainer.classList.add("game-over-animation");
         // Update individual player profile
 updatePlayerProfile(playerName, false);
         // Update losing statistics
