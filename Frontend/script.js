@@ -25,6 +25,18 @@ const progressBar = document.getElementById("progress-bar");
 const difficultySelect = document.getElementById("difficultySelect");
 const leaderboard = document.getElementById("leaderboard");
 const guessLabel = document.getElementById("guessLabel");
+// Sound settings
+const soundToggle = document.getElementById("soundToggle");
+let soundEnabled = true;
+soundToggle.addEventListener("click", function() {
+    soundEnabled = !soundEnabled;
+
+    if (soundEnabled) {
+        soundToggle.textContent = "🔊 Sound: ON";
+    } else {
+        soundToggle.textContent = "🔇 Sound: OFF";
+    }
+});
 // Player Profile HTML elements
 const profileNameDisplay = document.getElementById("profileName");
 const profileSearchInput = document.getElementById("profileSearchInput");
@@ -341,6 +353,51 @@ function saveScore(playerName) {
 
     return finalScore;
 }
+// Sound engine
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSound(frequency, duration, type = "sine") {
+    if (!soundEnabled) return;
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(
+        0.01,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+}
+// Sound when player makes a guess
+function guessSound() {
+    playSound(500, 0.15, "sine");
+}
+
+// Sound when player wins
+function winSound() {
+    playSound(523, 0.2);
+    setTimeout(() => playSound(659, 0.2), 200);
+    setTimeout(() => playSound(784, 0.4), 400);
+}
+
+// Sound when player loses
+function loseSound() {
+    playSound(300, 0.3, "triangle");
+    setTimeout(() => playSound(200, 0.5, "triangle"), 300);
+}
 // Create winning confetti
 function launchConfetti() {
     const container = document.getElementById("confetti-container");
@@ -439,6 +496,7 @@ guessButton.addEventListener("click", function () {
         (attemptsLeft / MAX_ATTEMPTS * 100) + "%";
 
     if (guess === secretNumber) {
+        winSound();
         launchConfetti();
 
         const finalScore = saveScore(playerName);
@@ -464,6 +522,7 @@ updatePlayerProfile(playerName, true, finalScore);
         restartButton.hidden = false;
 
     } else if (attemptsLeft === 0) {
+        loseSound();
         // Trigger losing animation
 const gameContainer = document.querySelector(".game-container");
 
@@ -490,12 +549,13 @@ updatePlayerProfile(playerName, false);
         restartButton.hidden = false;
 
     } else if (guess < secretNumber) {
+        guessSound();
 
         message.textContent =
             "📉 Too low! Try a bigger number.";
 
     } else {
-
+        guessSound();
         message.textContent =
             "📈 Too high! Try a smaller number.";
 

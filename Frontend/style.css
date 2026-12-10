@@ -662,4 +662,18 @@ button:disabled {
 .game-over-animation {
     animation: game-over-shake 0.5s ease;
 }
+/* Small sound toggle in the corner */
+.game-container {
+    position: relative;
+}
+
+#soundToggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    width: auto;
+}
 
